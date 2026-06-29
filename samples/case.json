@@ -1,7 +1,7 @@
 {
-  "title": "AKS nodes NotReady after upgrade",
-  "description": "After upgrading to 1.29, 30% of nodes go NotReady under load; pods evicted.",
-  "severity_status": "A / active",
-  "environment": "AKS, 3 clusters, 200 nodes, West Europe; Azure CNI",
-  "business_context": "ACR high tier, renewal in 45d, exec-sponsored, sentiment tense"
+  "title": "HDInsight Kafka 컨슈머 랙 급증",
+  "description": "피크 시간 컨슈머 랙 수백만, 브로커 디스크 포화",
+  "severity_status": "B / active",
+  "environment": "HDInsight Kafka, 12브로커, Korea Central",
+  "business_context": "ACR mid, 갱신 90일, sentiment 보통"
 }
