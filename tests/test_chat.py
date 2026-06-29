@@ -13,3 +13,14 @@ async def test_fake_fail_sentinel_raises():
     m = FakeChatModel({"architecture": "__FAIL__"})
     with pytest.raises(RuntimeError):
         await m.complete("sys", "architecture")
+
+
+from case_triage.chat import AzureChatModel
+
+
+def test_azure_from_env_reads_vars(monkeypatch):
+    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://x.openai.azure.com")
+    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "k")
+    monkeypatch.setenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o")
+    m = AzureChatModel.from_env()
+    assert m.deployment == "gpt-4o"
