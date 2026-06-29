@@ -27,8 +27,8 @@ import os
 class AzureChatModel:
     def __init__(self, endpoint, api_key, deployment, api_version="2024-10-21"):
         self.deployment = deployment
-        from openai import AsyncAzureOpenAI
-        self._client = AsyncAzureOpenAI(azure_endpoint=endpoint, api_key=api_key, api_version=api_version)
+        self.endpoint = endpoint
+        self.api_key = api_key
 
     @classmethod
     def from_env(cls) -> "AzureChatModel":
@@ -36,7 +36,10 @@ class AzureChatModel:
                    os.environ["AZURE_OPENAI_DEPLOYMENT"])
 
     async def complete(self, system: str, user: str) -> str:
-        r = await self._client.chat.completions.create(
-            model=self.deployment,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
-        return r.choices[0].message.content or ""
+        from openai import AsyncOpenAI
+        client = AsyncOpenAI(api_key="placeholder", base_url=self.endpoint,
+                             default_headers={"api-key": self.api_key})
+        combined_prompt = f"{system}\n\n{user}"
+        resp = await client.responses.create(
+            model=self.deployment, input=combined_prompt, max_output_tokens=8192)
+        return resp.output_text

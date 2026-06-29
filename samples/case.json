@@ -1,0 +1,7 @@
+{
+  "title": "AKS nodes NotReady after upgrade",
+  "description": "After upgrading to 1.29, 30% of nodes go NotReady under load; pods evicted.",
+  "severity_status": "A / active",
+  "environment": "AKS, 3 clusters, 200 nodes, West Europe; Azure CNI",
+  "business_context": "ACR high tier, renewal in 45d, exec-sponsored, sentiment tense"
+}

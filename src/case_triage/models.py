@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import Literal
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 
 
 class CaseInput(BaseModel):
@@ -17,10 +17,31 @@ class Confidence(BaseModel):
     level: Literal["High", "Medium", "Low"]
     why: str
 
+    @field_validator("level", mode="before")
+    @classmethod
+    def normalize_level(cls, v: object) -> object:
+        return v.strip().capitalize() if isinstance(v, str) else v
+
 
 class Section(BaseModel):
     body: str
     confidence: Confidence
+
+    @model_validator(mode="before")
+    @classmethod
+    def coerce_list(cls, data: object) -> object:
+        if isinstance(data, list) and data:
+            rank = {"High": 3, "Medium": 2, "Low": 1}
+            items = [d for d in data if isinstance(d, dict)]
+            if not items:
+                return data
+            body = "; ".join(str(d.get("body", "")) for d in items)
+            confs = [d["confidence"] for d in items if isinstance(d.get("confidence"), dict)]
+            confidence = min(
+                confs, key=lambda c: rank.get(str(c.get("level", "")).strip().capitalize(), 2)
+            ) if confs else {"level": "Low", "why": ""}
+            return {"body": body, "confidence": confidence}
+        return data
 
 
 class ActionOption(BaseModel):
