@@ -1,0 +1,3 @@
+# One deep triage module behind a chat-model port
+
+Case Triage is one deep module: `triage(CaseInput, ChatModel) -> Brief`. It hides the concurrent CSS/CSA assessor agents, the synthesizer, and degradation; callers learn one function. The lone external dependency, Azure OpenAI, sits behind a small `ChatModel` port with two adapters (Azure for prod, in-memory fake for tests). The synthesizer returns a structured `Brief` rendered to markdown separately, so advisory-only rules (≥2 options, per-section confidence, no single recommendation) are testable without parsing prose. Layout: `src/case_triage/{models,chat,agents,triage,render,cli}.py`.

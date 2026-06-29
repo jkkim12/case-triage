@@ -1,0 +1,3 @@
+# v1: Python + Agent Framework + Azure OpenAI, CLI, LLM-only
+
+v1 is a Python CLI on Microsoft Agent Framework with Azure OpenAI: reads one structured input (case, environment, business context, optional seeds), prints/saves a markdown brief. No retrieval grounding — agents use LLM knowledge + input only, keeping v1 offline-friendly and simple. Live integrations (MSX/DfM/ICM) and retrieval are deferred. Reversible later, but recorded so the lack of grounding is understood as deliberate, not missing. (Impl note: the LLM sits behind a `ChatModel` port; v1's Azure adapter uses `openai.AsyncAzureOpenAI` and concurrency uses `asyncio.gather`, so MAF chat clients can swap in behind the port without touching the logic.)
