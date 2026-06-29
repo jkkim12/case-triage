@@ -56,6 +56,8 @@ class Brief(BaseModel):
     priorities: Section
     options: list[ActionOption]
     open_questions: Section
+    css_view: str = ""
+    csa_view: str = ""
 
     @field_validator("options")
     @classmethod

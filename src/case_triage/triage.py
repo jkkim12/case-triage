@@ -22,6 +22,17 @@ async def triage(ci: CaseInput, chat: ChatModel) -> Brief:
     raw = await chat.complete(sys, user)
     text = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", raw.strip()).strip()
     try:
-        return Brief.model_validate_json(text)
+        brief = Brief.model_validate_json(text)
     except ValidationError as e:
         raise ValueError(f"synthesizer returned unparseable brief ({len(raw)} chars): {e}") from e
+    brief.css_view = _label("CSS", technical, ci.css_seed)
+    brief.csa_view = _label("CSA", architecture, ci.csa_seed)
+    return brief
+
+
+def _label(role: str, view: str, seed: str | None) -> str:
+    src = "GAP" if view.startswith("GAP") else ("사람시드" if seed else "AI초안")
+    summary = " ".join(view.split())
+    if len(summary) > 240:
+        summary = summary[:240].rstrip() + "…"
+    return f"[{role}·{src}] {summary}"
