@@ -13,7 +13,7 @@ async def test_technical_returns_answer():
 
 async def test_architecture_gap_on_failure():
     m = FakeChatModel({"architecture": "__FAIL__"})
-    assert await assess_architecture(CI, m) == "GAP: architecture view unavailable"
+    assert await assess_architecture(CI, m) == "GAP: CSA design view unavailable"
 
 
 async def test_seed_included_in_prompt():

@@ -14,7 +14,7 @@ async def assess_technical(ci: CaseInput, chat: ChatModel) -> str:
     try:
         return await chat.complete(sys, user)
     except Exception:
-        return "GAP: technical assessment unavailable"
+        return "GAP: CSS technical view unavailable"
 
 
 async def assess_architecture(ci: CaseInput, chat: ChatModel) -> str:
@@ -24,4 +24,4 @@ async def assess_architecture(ci: CaseInput, chat: ChatModel) -> str:
     try:
         return await chat.complete(sys, user)
     except Exception:
-        return "GAP: architecture view unavailable"
+        return "GAP: CSA design view unavailable"

@@ -299,8 +299,8 @@ git commit -m "feat: ChatModel port + FakeChatModel for tests"
 **Interfaces:**
 - Consumes: `CaseInput`, `ChatModel`, `FakeChatModel`
 - Produces:
-  - `async assess_technical(ci: CaseInput, chat: ChatModel) -> str` — prompt contains the word "technical"; if `chat` raises, returns `"GAP: technical assessment unavailable"`. If `ci.css_seed` set, prompt includes it.
-  - `async assess_architecture(ci: CaseInput, chat: ChatModel) -> str` — prompt contains "architecture"; if `chat` raises, returns `"GAP: architecture view unavailable"`. Uses `ci.csa_seed` if set.
+  - `async assess_technical(ci: CaseInput, chat: ChatModel) -> str` — prompt contains the word "technical"; if `chat` raises, returns `"GAP: CSS technical view unavailable"`. If `ci.css_seed` set, prompt includes it.
+  - `async assess_architecture(ci: CaseInput, chat: ChatModel) -> str` — prompt contains "architecture"; if `chat` raises, returns `"GAP: CSA design view unavailable"`. Uses `ci.csa_seed` if set.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -320,7 +320,7 @@ async def test_technical_returns_answer():
 
 async def test_architecture_gap_on_failure():
     m = FakeChatModel({"architecture": "__FAIL__"})
-    assert await assess_architecture(CI, m) == "GAP: architecture view unavailable"
+    assert await assess_architecture(CI, m) == "GAP: CSA design view unavailable"
 
 async def test_seed_included_in_prompt():
     m = FakeChatModel({"technical": "ok"})
@@ -353,7 +353,7 @@ async def assess_technical(ci: CaseInput, chat: ChatModel) -> str:
     try:
         return await chat.complete(sys, user)
     except Exception:
-        return "GAP: technical assessment unavailable"
+        return "GAP: CSS technical view unavailable"
 
 async def assess_architecture(ci: CaseInput, chat: ChatModel) -> str:
     sys = "You are a CSA. Give a concise architecture view."
@@ -362,7 +362,7 @@ async def assess_architecture(ci: CaseInput, chat: ChatModel) -> str:
     try:
         return await chat.complete(sys, user)
     except Exception:
-        return "GAP: architecture view unavailable"
+        return "GAP: CSA design view unavailable"
 ```
 
 - [ ] **Step 4: Run test to verify it passes**
